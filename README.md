@@ -7,7 +7,7 @@ framework for long-video question answering.
 
 Accepted at ICLR 2027.
 
-**[Project page](https://ppid0930.github.io/CoFi/)** | **[BibTeX](#citation)**
+**[Project page](https://ppid0930.github.io/CoFi/)**
 
 <p align="center">
   <img src="figure/overview.png" width="100%" alt="Overview of CoFi" />
@@ -230,14 +230,8 @@ CoFi/
 
 ## Citation
 
-```bibtex
-@inproceedings{jeong2027cofi,
-  title     = {CoFi: Compress First, Focus Later for Long Video Understanding},
-  author    = {Jeong, Hyunwook and Jo, Youngwan and Hong, MinWoo and Park, Sanghyun},
-  booktitle = {International Conference on Learning Representations (ICLR)},
-  year      = {2027}
-}
-```
+Coming soon. The BibTeX entry will be added once the official version is
+available.
 
 ## Acknowledgement
 
