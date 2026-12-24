@@ -7,6 +7,8 @@ framework for long-video question answering.
 
 Accepted at ICLR 2027.
 
+**[Project page](https://ppid0930.github.io/CoFi/)** | **[BibTeX](#citation)**
+
 <p align="center">
   <img src="figure/overview.png" width="100%" alt="Overview of CoFi" />
 </p>
@@ -41,7 +43,7 @@ The released environment reproduces the following setup:
 Create the environment with Miniconda:
 
 ```bash
-git clone https://github.com/Anonymous-CoFi/CoFi.git
+git clone https://github.com/ppid0930/CoFi.git
 cd CoFi
 conda env create -f environment.yml
 conda activate cofi
@@ -215,6 +217,7 @@ size, use a new cache directory or add `--overwrite` to preprocessing.
 ```text
 CoFi/
 ├── configs/                 # paper configuration
+├── docs/                    # project page
 ├── figure/                  # framework figure
 ├── scripts/
 │   ├── videomme/
@@ -227,9 +230,14 @@ CoFi/
 
 ## Citation
 
-The BibTeX entry will be added after publication. During anonymous review,
-please refer to this repository as the official anonymous implementation of
-CoFi.
+```bibtex
+@inproceedings{jeong2027cofi,
+  title     = {CoFi: Compress First, Focus Later for Long Video Understanding},
+  author    = {Jeong, Hyunwook and Jo, Youngwan and Hong, MinWoo and Park, Sanghyun},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
+}
+```
 
 ## Acknowledgement
 

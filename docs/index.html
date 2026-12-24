@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoFi: Compress First, Focus Later for Long Video Understanding</title>
+<meta name="description" content="CoFi sees the whole video in compressed panels, then spends the remaining budget on the frames that matter. ICLR 2027.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CoFi: Compress First, Focus Later for Long Video Understanding">
+<meta property="og:description" content="See the whole video in compressed panels, then spend the remaining budget on the frames that matter. ICLR 2027.">
+<meta property="og:url" content="https://ppid0930.github.io/CoFi/">
+<meta property="og:image" content="https://ppid0930.github.io/CoFi/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ppid0930.github.io/CoFi/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ae1010' d='M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1z'/%3E%3Cpath fill='%234b2e83' d='M9 9h6v6H9z'/%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:light;
+  --ink:#15181e; --muted:#566070; --line:#d9dee6; --soft:#f4f6f9; --bg:#fff;
+  --compress:#ae1010; --ok:#08703a; --focus:#4b2e83;
+  --text:44rem; --wide:66rem;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.65 "Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+main,footer{padding:0 1.25rem}
+.wide{max-width:var(--wide);margin-inline:auto}
+.text{max-width:var(--text)}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,5.4vw,3.6rem);letter-spacing:-.025em;font-weight:700}
+h1 span{display:block;font-size:.5em;letter-spacing:-.01em;font-weight:600;color:var(--muted);margin-top:.5rem}
+h2{font-size:1.75rem;letter-spacing:-.015em;margin-bottom:1rem}
+h3{font-size:1.25rem;margin-bottom:.5rem}
+p{margin:0 0 1rem;text-wrap:pretty}
+a{color:var(--focus)}
+section{margin-top:5rem;scroll-margin-top:4.5rem}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+header{padding-top:4rem}
+.byline{margin-top:1.5rem}
+.byline p{margin:0}
+.venue{font-weight:600}
+.muted{color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.5rem 0 0;padding:0;list-style:none}
+.btn{display:inline-block;font:inherit;font-weight:600;line-height:1.2;padding:.65rem 1.1rem;border:1px solid var(--ink);border-radius:6px;background:var(--ink);color:#fff;text-decoration:none;cursor:pointer}
+.btn:hover{background:#333a46}
+.btn.plain{background:#fff;color:var(--ink)}
+.btn.plain:hover{background:var(--soft)}
+.btn[aria-disabled=true]{background:var(--soft);border-color:var(--line);color:var(--muted);cursor:default}
+
+/* Same budget, two ways to spend it */
+.budget{margin:3.5rem 0 0}
+.lead{font-size:clamp(1.3rem,2.6vw,1.7rem);line-height:1.35;letter-spacing:-.01em;max-width:46rem;margin-bottom:2rem}
+.row{margin-top:1.5rem}
+.row-head{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:.5rem}
+.row-head b{font-weight:700}
+.units{display:grid;grid-template-columns:repeat(32,1fr);gap:4px}
+.unit{aspect-ratio:3/4;border-radius:2px;background:#aab3c0}
+.unit.focus{background:var(--focus)}
+.unit.panel{background:none;display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.unit.panel i{background:var(--compress);border-radius:1px}
+figcaption{color:var(--muted);font-size:.95rem;margin-top:1rem;max-width:var(--text)}
+
+/* Examples */
+.ex-top{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:.75rem}
+.ex-top h2{margin:0}
+.ex-nav{display:flex;align-items:center;gap:.75rem;font-variant-numeric:tabular-nums}
+.ex-nav .btn{padding:.5rem .9rem}
+.ex{border-top:2px solid var(--ink);margin-top:1.5rem;padding-top:1.25rem}
+.ex-q{font-size:1.25rem;font-weight:600;line-height:1.4;max-width:var(--text);margin-bottom:.5rem}
+.events{margin:0 0 1rem;padding-left:1.5rem}
+.input{margin-top:1.75rem}
+.frames{display:grid;grid-template-columns:repeat(8,1fr);gap:.5rem;margin:.5rem 0 .75rem}
+.frames figure{margin:0}
+.frames img{display:block;width:100%;height:auto;border-radius:3px}
+.frames .is-panel img{outline:3px solid var(--compress)}
+.frames figcaption{font-size:.85rem;margin-top:.3rem;font-weight:600;color:var(--compress)}
+.answer{margin:0}
+.verdict{font-weight:700}
+.verdict.ok{color:var(--ok)}.verdict.no{color:#b3261e}
+/* Method */
+.fig{margin:2rem 0 0}
+.fig img,.step img{display:block;width:100%;height:auto}
+.step{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3rem;align-items:start;margin-top:4rem}
+.step h3{display:flex;gap:.7rem;align-items:center;font-size:1.4rem;margin-bottom:.75rem}
+.stage{font-weight:600;margin-bottom:.75rem}
+.stage.c{color:var(--compress)}.stage.f{color:var(--focus)}
+.num{flex:none;display:inline-grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:4px;background:var(--ink);color:#fff;font-size:1.1rem}
+.narrow img{max-width:26rem}
+/* Results */
+.table{overflow-x:auto}
+table{border-collapse:collapse;width:100%;max-width:50rem;font-variant-numeric:tabular-nums}
+th,td{padding:.9rem 1rem .9rem 0;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:.95rem;color:var(--muted);font-weight:600;border-bottom:2px solid var(--ink);padding-block:.5rem}
+tbody th{font-weight:600}
+.gain{font-size:1.75rem;font-weight:700;letter-spacing:-.02em;color:var(--focus);line-height:1}
+.after{margin-top:1.5rem}
+
+.clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.linkish{font:inherit;font-weight:600;color:var(--focus);background:none;border:0;padding:.25rem 0;cursor:pointer;text-decoration:underline}
+pre{background:var(--soft);padding:1.25rem;border-radius:6px;overflow-x:auto;font:.9rem/1.6 Consolas,ui-monospace,Menlo,monospace;margin:0 0 1rem}
+footer{margin-top:5rem;padding-block:2rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+
+@media(max-width:44rem){
+  header{padding-top:2.5rem}
+  section{margin-top:3.75rem}
+  .units{grid-template-columns:repeat(16,1fr)}
+  .frames{grid-template-columns:repeat(4,1fr)}
+  .step{grid-template-columns:1fr;gap:1.25rem;margin-top:3rem}
+  table{font-size:.95rem}
+  th,td{padding-right:.4rem}
+  th:last-child,td:last-child{padding-right:0}
+  .gain{font-size:1.35rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<main>
+<header class="wide">
+  <h1>CoFi: Compress First, Focus Later <span>for Long Video Understanding</span></h1>
+  <div class="byline">
+    <!-- To link a name: <a href="https://...">Name</a> -->
+    <p>Hyunwook Jeong, Youngwan Jo, MinWoo Hong, Sanghyun Park</p>
+    <p class="muted">Yonsei University</p>
+    <p class="venue">ICLR 2027</p>
+  </div>
+  <ul class="links">
+    <!-- When a link is ready, replace the span with: <a class="btn" href="...">Paper</a> -->
+    <li><span class="btn" aria-disabled="true">Paper (coming soon)</span></li>
+    <li><a class="btn" href="https://github.com/ppid0930/CoFi">Code</a></li>
+    <li><a class="btn plain" href="#bibtex">BibTeX</a></li>
+  </ul>
+
+  <figure class="budget">
+    <p class="lead">CoFi sees the whole video in compressed panels, then spends the remaining budget on the frames that matter.</p>
+    <div class="row">
+      <div class="row-head"><span><b>Uniform sampling</b> · 32 frames</span><span>32 source frames seen</span></div>
+      <div class="units" id="u-uniform" role="img" aria-label="32 equal units, each holding one frame"></div>
+    </div>
+    <div class="row">
+      <div class="row-head"><span><b>CoFi</b> · 4 panels + 28 frames</span><span>44 source frames seen</span></div>
+      <div class="units" id="u-cofi" role="img" aria-label="4 panel units, each holding four compressed frames, followed by 28 units that each hold one full-resolution frame"></div>
+    </div>
+    <figcaption>Both inputs use the same budget of 32 visual units. Each CoFi panel packs four frames into a 2×2 grid; the other 28 units are full-resolution frames chosen for the question.</figcaption>
+  </figure>
+</header>
+
+<section class="wide" id="examples" aria-labelledby="ex-h">
+  <div class="ex-top">
+    <h2 id="ex-h">Same question, different frames</h2>
+    <div class="ex-nav"><button class="btn plain" type="button" id="prev">Previous</button><span id="ex-pos" aria-live="polite"></span><button class="btn plain" type="button" id="next">Next</button></div>
+  </div>
+  <p class="text">These examples use a smaller budget of 8 visual units, so each row shows everything the model received. Stars mark frames that show the evidence.</p>
+  <div class="ex" id="ex"></div>
+</section>
+
+<section class="wide" id="abstract">
+  <h2>Abstract</h2>
+  <div class="text">
+    <p id="abs">Long-video understanding requires selecting informative visual observations under a limited input budget. Compressed views provide broad temporal coverage at reduced spatial fidelity, leaving part of the budget for full-resolution frames. In this combined input, the value of an additional frame depends on the question and on the evidence already visible in the compressed view. We introduce CoFi (Compress First, Focus Later), a training-free framework that conditions the acquisition of question-relevant full-resolution frames on a compressed temporal context. CoFi first constructs a query-independent compressed context and conditions a state–trajectory relational prior on it to estimate the residual covariance over candidate frames. It then sequentially acquires full-resolution frames using a query-weighted acquisition score and updates the residual covariance after each selection. Under a matched 32-visual-unit budget on LLaVA-Video-7B, CoFi achieves the highest accuracy among the evaluated methods on MLVU and LongVideoBench and remains competitive on Video-MME.</p>
+    <button class="linkish" type="button" id="abs-btn" aria-expanded="false" aria-controls="abs" hidden>Read the full abstract</button>
+  </div>
+</section>
+
+<section class="wide" id="method">
+  <h2>How CoFi works</h2>
+  <p class="text">CoFi prepares the visual input before the video-language model sees it. The model needs no additional training, and its weights stay unchanged.</p>
+  <figure class="fig">
+    <a href="img/overview.png"><img src="img/overview.png" width="3200" height="1757" alt="Overview of CoFi. Stage 1, Compress First, builds a state-trajectory kernel and conditions it on compressed context panels to get a residual covariance. Stage 2, Focus Later, selects focus frames one at a time for the question and passes the panels and frames to the VLM."></a>
+    <figcaption>Overview of CoFi. Select the figure to open it at full size.</figcaption>
+  </figure>
+
+  <div class="step">
+    <div>
+      <p class="stage c">Stage 1. Compress First</p>
+      <h3><span class="num">1</span>Relate every pair of frames</h3>
+      <p>A frozen visual encoder extracts features from the video. CoFi then compares frames in two ways: by visual state, what each frame looks like at that moment, and by local trajectory, how the frames around it unfold in order.</p>
+      <p>Together these form the state–trajectory kernel, a map of which moments resemble each other. This stage does not use the question.</p>
+    </div>
+    <img src="img/s1.png" width="1183" height="1630" loading="lazy" alt="Two frames compared by visual state and by local trajectory, producing a state-trajectory kernel shown as a time-by-time similarity heatmap.">
+  </div>
+
+  <div class="step">
+    <div>
+      <p class="stage c">Stage 1. Compress First</p>
+      <h3><span class="num">2</span>Find what the panels leave out</h3>
+      <p>Frames sampled evenly across the video are packed four at a time into 2×2 panels. The panels keep the overall flow, but each frame inside them is smaller and less detailed.</p>
+      <p>CoFi treats that lost detail as observation noise. Conditioning the kernel on the panels gives a residual covariance: how much uncertainty remains about each moment once the panels are in place.</p>
+    </div>
+    <img src="img/s2.png" width="1241" height="1630" loading="lazy" alt="Uniformly sampled frames grouped into compressed context panels. Panel-cell fidelity sets the observation noise, giving a context-conditioned residual covariance heatmap.">
+  </div>
+
+  <div class="step narrow">
+    <div>
+      <p class="stage f">Stage 2. Focus Later</p>
+      <h3><span class="num">3</span>Choose focus frames one at a time</h3>
+      <p>Once the question arrives, CoFi weights each moment by its relevance to it. It then adds the full-resolution frame with the highest acquisition score: one that is relevant itself and also reduces the remaining uncertainty at other relevant moments.</p>
+      <p>After each choice it updates the residual covariance and scores the candidates again, so the next frame accounts for the panels and every frame already selected.</p>
+    </div>
+    <img src="img/s3.png" width="644" height="982" loading="lazy" alt="Query-affinity mass and the residual covariance feed a sequential acquisition module, which picks the frame with the highest acquisition value, updates, and repeats.">
+  </div>
+
+  <div class="step narrow">
+    <div>
+      <p class="stage f">Stage 2. Focus Later</p>
+      <h3><span class="num">4</span>Answer the question</h3>
+      <p>The context panels and focus frames are arranged in approximate time order and passed to the video-language model with the question. In the main experiments that is 4 panels and 28 focus frames, for 32 visual units in total.</p>
+    </div>
+    <img src="img/s4.png" width="644" height="619" loading="lazy" alt="The query What happens to the dog in the video? and the visual units go to the VLM, which answers: The dog gets killed.">
+  </div>
+</section>
+<section class="wide" id="results">
+  <h2>Higher accuracy with the same visual budget</h2>
+  <p class="text">Question-answering accuracy (%) with LLaVA-Video-7B and 32 visual units. Gains are in percentage points.</p>
+  <div class="table">
+  <table>
+    <thead><tr><th scope="col">Benchmark</th><th scope="col">Uniform</th><th scope="col">CoFi</th><th scope="col">Gain</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">LongVideoBench</th><td>55.94</td><td>62.68</td><td class="gain">+6.74</td></tr>
+      <tr><th scope="row">MLVU</th><td>68.26</td><td>74.70</td><td class="gain">+6.44</td></tr>
+      <tr><th scope="row">Video-MME</th><td>62.22</td><td>64.52</td><td class="gain">+2.30</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="text after">
+    <p>Among the methods we compared at the same budget, CoFi is the most accurate on MLVU and LongVideoBench. On Video-MME, MDP3 scores higher (65.11%).</p>
+    <p>With Qwen2.5-VL-7B and InternVL2.5-8B, CoFi improves on uniform sampling on all three benchmarks. It also has the highest average accuracy among the methods tested on each model (63.56% and 65.82%).</p>
+    <p>Once frame features are extracted, choosing the frames for a question takes a median of 32 to 35 ms on a CPU.</p>
+  </div>
+</section>
+
+<section class="wide" id="ablation">
+  <h2>Updating after each frame matters</h2>
+  <div class="text">
+    <p>With the same number of panels and frames, updating the estimate after every selection is 1.42 to 2.78 points more accurate than picking all frames at once from the initial scores. The gain holds on all three benchmarks.</p>
+    <p>Accounting for the compressed panels during selection has a smaller, less consistent effect: +0.78 points on MLVU, +0.45 on LongVideoBench, and −0.04 on Video-MME. It does help the focus frames find what the panels miss: on LongVideoBench, recall of annotated moments outside the panels rises from 45.0% to 48.1%.</p>
+  </div>
+</section>
+
+<section class="wide" id="limitations">
+  <h2>Limitations</h2>
+  <div class="text">
+    <p>CoFi chooses focus frames before the model runs, using one frozen encoder. Every video-language model therefore receives the same frames, and the choice cannot adapt to how each model reads them.</p>
+    <p>The residual covariance is a proxy computed in that encoder's feature space. It does not measure what the model has understood. Candidate frames are taken once per second, so very brief evidence can fall between them.</p>
+  </div>
+</section>
+
+<section class="wide" id="bibtex">
+  <h2>BibTeX</h2>
+  <div class="text">
+<pre id="bib">@inproceedings{jeong2027cofi,
+  title     = {CoFi: Compress First, Focus Later for Long Video Understanding},
+  author    = {Jeong, Hyunwook and Jo, Youngwan and Hong, MinWoo and Park, Sanghyun},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
+}</pre>
+    <button class="btn plain" type="button" id="copy">Copy BibTeX</button>
+  </div>
+</section>
+</main>
+
+<footer><div class="wide">Questions about the paper or code? <a href="https://github.com/ppid0930/CoFi/issues">Open an issue on GitHub</a>.</div></footer>
+
+<script>
+/* Examples from Figure 3 of the paper. Images are ex/<id>_u0..7.jpg (uniform) and ex/<id>_c0..7.jpg (CoFi).
+   panels lists which CoFi units are 2x2 panels, counting from 0. */
+window.COFI_EXAMPLES = [
+  { id:"raft", bench:"MLVU", w:440, h:328,
+    question:"Arrange the following events from the video in the correct chronological order.",
+    events:["People crash into the bottom of a bridge","People are sitting on a raft going down a river","People are walking across the water and down a trail","People are carrying their raft and get into a van"],
+    uniform:{answer:"2 → 3 → 1 → 4", ok:false},
+    cofi:{answer:"2 → 1 → 3 → 4", ok:true, panels:[0,6]} },
+  { id:"liver", bench:"Video-MME", w:440, h:245,
+    question:"What organ did the woman in the video remove from the medical model?",
+    uniform:{answer:"She removes the heart.", ok:false},
+    cofi:{answer:"She removes the liver.", ok:true, panels:[0,7]} },
+  { id:"egg", bench:"LongVideoBench", w:440, h:241,
+    question:"On a white surface, a hand places a transparent bowl on the table with an unpeeled egg inside. Where has the egg appeared?",
+    uniform:{answer:"In a silver metal box", ok:false},
+    cofi:{answer:"In a blue plastic container", ok:true, panels:[3,7]} }
+];
+</script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+
+  // Budget strips
+  for(var i=0;i<32;i++){
+    $('u-uniform').append(el('span','unit'));
+    var u=el('span','unit '+(i<4?'panel':'focus'));
+    if(i<4)for(var k=0;k<4;k++)u.append(el('i'));
+    $('u-cofi').append(u);
+  }
+
+  // Examples
+  var data=window.COFI_EXAMPLES||[],at=0;
+  function side(name,row,r,x){
+    var d=el('div','input');d.append(el('h3','',name));
+    var f=el('div','frames');
+    for(var i=0;i<8;i++){
+      var p=r.panels&&r.panels.indexOf(i)>-1,g=el('figure',p?'is-panel':''),im=el('img');
+      im.width=x.w;im.height=x.h;im.alt=name+(p?', compressed panel ':', frame ')+(i+1)+' of 8';im.src='ex/'+x.id+'_'+row+i+'.jpg';
+      g.append(im);if(p)g.append(el('figcaption','','Panel'));f.append(g);
+    }
+    var a=el('p','answer','Answer: '+r.answer+' ');a.append(el('span','verdict '+(r.ok?'ok':'no'),r.ok?'Correct':'Incorrect'));
+    d.append(f,a);return d;
+  }
+  function show(){
+    var x=data[at],box=$('ex');box.replaceChildren(el('p','ex-q',x.question));
+    if(x.events){var ol=el('ol','events');x.events.forEach(function(e){ol.append(el('li','',e))});box.append(ol)}
+    box.append(el('p','muted answer','From '+x.bench),side('Uniform sampling','u',x.uniform,x),side('CoFi','c',x.cofi,x));
+    $('ex-pos').textContent=(at+1)+' of '+data.length;
+  }
+  function move(n){at=(at+n+data.length)%data.length;show()}
+  if(data.length){show();$('prev').onclick=function(){move(-1)};$('next').onclick=function(){move(1)};if(data.length<2)document.querySelector('.ex-nav').hidden=true}
+  else $('examples').hidden=true;
+
+  // Abstract
+  var abs=$('abs'),b=$('abs-btn');abs.classList.add('clamp');b.hidden=false;
+  b.onclick=function(){var open=!abs.classList.toggle('clamp');b.setAttribute('aria-expanded',open);b.textContent=open?'Show less':'Read the full abstract'};
+
+  // BibTeX
+  $('copy').onclick=function(){
+    var btn=this,t=$('bib').textContent;
+    function ok(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy BibTeX'},1800)}
+    function pick(){var r=document.createRange();r.selectNodeContents($('bib'));var s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Selected. Press Ctrl+C'}
+    if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,pick);else pick();
+  };
+})();
+</script>
+</body>
+</html>
