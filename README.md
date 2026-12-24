@@ -3,8 +3,9 @@
 Official implementation of **CoFi**, a training-free visual input construction
 framework for long-video question answering.
 
-> The paper link, author list, and citation will be added after the anonymous
-> review period.
+**Hyunwook Jeong, Youngwan Jo, MinWoo Hong, Sanghyun Park** (Yonsei University)
+
+Accepted at ICLR 2027.
 
 <p align="center">
   <img src="figure/overview.png" width="100%" alt="Overview of CoFi" />
