@@ -1,19 +1,28 @@
+<div align="center">
+
 # CoFi: Compress First, Focus Later for Long Video Understanding
 
-Official implementation of **CoFi**, a training-free visual input construction
-framework for long-video question answering.
+[Hyunwook Jeong](https://ppid0930.github.io), Youngwan Jo, Minwoo Hong, and Sanghyun Park<sup>†</sup>
 
-**Hyunwook Jeong, Youngwan Jo, MinWoo Hong, Sanghyun Park** (Yonsei University)
+[Data Engineering Lab](https://delab.yonsei.ac.kr/), Yonsei University
 
-Accepted at ICLR 2027.
+[![ICLR 2027](https://img.shields.io/badge/ICLR-2027-0b5688)](https://openreview.net/forum?id=PBlM0SkzIK)
+[![Paper](https://img.shields.io/badge/Paper-OpenReview-0b5688)](https://openreview.net/forum?id=PBlM0SkzIK)
+[![Project page](https://img.shields.io/badge/Project-Page-0b5688)](https://ppid0930.github.io/CoFi/)
 
-**[Project page](https://ppid0930.github.io/CoFi/)**
+[Overview](#overview) · [Requirements](#requirements) · [Datasets](#datasets) · [Quick Start](#quick-start) · [Pipeline](#pipeline) · [Citation](#citation)
+
+<sub>† Corresponding author</sub>
+
+</div>
+
+Official implementation of **CoFi: Compress First, Focus Later for Long Video Understanding** (ICLR 2027), a training-free visual input construction framework for long-video question answering.
+
+## Overview
 
 <p align="center">
   <img src="figure/overview.png" width="100%" alt="Overview of CoFi" />
 </p>
-
-## Introduction
 
 Video-LLMs can process only a limited number of visual units from a long
 video. Existing keyframe selection methods therefore focus primarily on
