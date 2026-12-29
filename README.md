@@ -12,8 +12,6 @@
 
 [Overview](#overview) · [Requirements](#requirements) · [Datasets](#datasets) · [Quick Start](#quick-start) · [Pipeline](#pipeline) · [Citation](#citation)
 
-<sub>† Corresponding author</sub>
-
 </div>
 
 Official implementation of **CoFi: Compress First, Focus Later for Long Video Understanding** (ICLR 2027), a training-free visual input construction framework for long-video question answering.
