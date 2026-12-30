@@ -104,8 +104,71 @@ tbody th{font-weight:600}
 .gain{font-size:1.75rem;font-weight:700;letter-spacing:-.02em;color:var(--focus);line-height:1}
 .after{margin-top:1.5rem}
 
-.clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.linkish{font:inherit;font-weight:600;color:var(--focus);background:none;border:0;padding:.25rem 0;cursor:pointer;text-decoration:underline}
+/* Abstract: one language at a time */
+#abstract[data-lang=en] .ko,#abstract[data-lang=ko] .en{display:none}
+#abstract :lang(ko){font-family:"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all}
+#abstract .lead{max-width:none;margin-bottom:1rem}
+#abstract h3{margin:2rem 0 .9rem}
+.lang{display:flex;border:1px solid var(--ink);border-radius:6px;overflow:hidden}
+.lang[hidden]{display:none}
+.lang button{font:inherit;font-size:.95rem;font-weight:600;line-height:1.2;padding:.5rem .9rem;border:0;background:#fff;color:var(--ink);cursor:pointer}
+.lang button:hover{background:var(--soft)}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.lang button:focus-visible{outline-offset:-4px;outline-color:#8f74c9}
+
+/* Animated selection. Resting styles are the finished picture; the script only animates towards them. */
+.stage-box{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:1.25rem;overflow:hidden}
+.asks{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+.ask{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;text-align:left;font:inherit;line-height:1.4;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:.75rem 1rem .85rem;cursor:pointer;transition:background .25s,border-color .25s}
+.ask b{font-weight:600}
+.ask .kind{display:block;font-size:.9rem;color:var(--muted)}
+.ask:hover{border-color:var(--ink)}
+.ask[aria-pressed=true]{background:#f3f0f9;border-color:var(--focus)}
+.ask i{position:absolute;left:0;bottom:0;width:100%;height:3px;background:var(--focus);transform-origin:left;display:none}
+.ask[aria-pressed=true] i{display:block}
+.st-head{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.25rem;min-height:2.2rem;margin-top:1.25rem;font-size:.95rem;font-weight:600}
+.keys{display:flex;gap:1rem;font-weight:400;color:var(--muted)}
+.keys>span::before{content:"";display:inline-block;width:.75rem;height:.75rem;border-radius:2px;margin-right:.4rem;background:#d3c8e8}
+.keys .k-rem::before{background:var(--focus)}
+.st-play{margin-left:auto;font:inherit;font-size:.9rem;font-weight:600;padding:.25rem .75rem;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer}
+.st-play:hover{border-color:var(--ink)}
+.bars,.tl{display:grid;grid-template-columns:repeat(96,1fr);gap:1px}
+.bars{height:6rem;margin-top:.5rem}
+.bars span{position:relative}
+.bars i{position:absolute;inset:0;transform-origin:bottom;background:#d3c8e8}
+.bars i+i{background:var(--focus)}
+.tl{position:relative;margin-top:2px;padding-bottom:9px}
+.tl span{position:relative;height:1.9rem}
+.tl u{position:absolute;left:0;right:0;bottom:-8px;height:6px}
+.tl u.c{background:var(--compress)}
+.tl u.f{background:var(--focus)}
+.tl .head{position:absolute;top:-4px;bottom:0;left:0;width:100%;height:auto;border-left:2px solid var(--ink);opacity:0;pointer-events:none}
+.tm{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem;margin-top:.2rem}
+.fill{display:grid;grid-template-columns:2fr 7fr;gap:1.25rem;margin-top:1.1rem;align-items:end}
+.fill p{margin:0 0 .5rem;font-size:.95rem;font-weight:600;line-height:1.35}
+.fill .c{color:var(--compress)}.fill .f{color:var(--focus);display:flex;flex-wrap:wrap;gap:.25rem 1rem}
+.count{margin-left:auto;color:var(--ink);font-variant-numeric:tabular-nums}
+.slots{display:grid;gap:5px;grid-template-columns:repeat(14,1fr)}
+#s-panels{grid-template-columns:repeat(4,1fr)}
+.slot{position:relative;aspect-ratio:4/3;border-radius:3px;background:#e1e6ed}
+.slot>*{position:absolute;inset:0;border-radius:3px}
+.shot{z-index:1;box-shadow:0 0 0 2px var(--focus)}
+.pane{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1px;box-shadow:0 0 0 2px var(--compress)}
+.note{color:var(--muted);font-size:.95rem;margin:.75rem 0 0}
+.uses{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.75rem;line-height:1.5}
+.uses li{display:flex;flex-direction:column;align-items:flex-start}
+.uses svg{width:3rem;height:3rem;padding:.65rem;border-radius:10px;background:#efeaf7;fill:none;stroke:var(--focus);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:.8rem}
+.uses b{line-height:1.35}
+.uses p{margin:.25rem 0 .8rem;font-size:1rem;color:var(--muted)}
+.uses q{quotes:none;margin-top:auto;width:100%;font-size:.95rem;line-height:1.4;background:var(--soft);border-radius:12px 12px 12px 3px;padding:.6rem .85rem}
+.why{list-style:none;margin:0;padding:1.5rem 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--soft);border:1px solid var(--line);border-radius:10px;line-height:1.5}
+.why li{padding:0 1.5rem}
+.why li+li{border-left:1px solid var(--line)}
+.why strong{display:block;font-size:1.9rem;line-height:1.15;letter-spacing:-.02em;color:var(--focus);margin-bottom:.6rem;white-space:nowrap}
+.why b{display:block;line-height:1.35}
+.why p{margin:.25rem 0 0;font-size:1rem;color:var(--muted)}
+@media(max-width:62rem){.uses{grid-template-columns:1fr 1fr}.why li{padding:0 1rem}.why strong{font-size:1.45rem}}
+
 footer{margin-top:1.75rem;padding-block:1rem 2.5rem;color:var(--muted);font-size:.95rem}
 
 @media(max-width:44rem){
@@ -121,6 +184,23 @@ footer{margin-top:1.75rem;padding-block:1rem 2.5rem;color:var(--muted);font-size
   th,td{padding-right:.4rem}
   th:last-child,td:last-child{padding-right:0}
   .gain{font-size:1.2rem}
+  .stage-box{padding:.8rem}
+  .asks{grid-template-columns:1fr;gap:.5rem}
+  .ask{padding:.45rem .75rem .55rem;font-size:.95rem}
+  .ask .kind{font-size:.85rem}
+  .keys{order:1;width:100%}
+  .bars{height:4.5rem}
+  .bars,.tl{gap:0}
+  .fill{grid-template-columns:1fr;gap:1rem}
+  .slots,#s-panels{grid-template-columns:repeat(7,1fr)}
+  .uses{grid-template-columns:1fr;gap:1.5rem}
+  .uses li{display:grid;grid-template-columns:auto 1fr;column-gap:.9rem;align-items:start}
+  .uses svg{grid-row:1/4;margin:0}
+  .uses p{margin-bottom:.5rem}
+  .why{grid-template-columns:1fr;padding:0 1rem}
+  .why li{padding:1.1rem 0}
+  .why li+li{border-left:0;border-top:1px solid var(--line)}
+  .why strong{font-size:1.7rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -165,12 +245,75 @@ footer{margin-top:1.75rem;padding-block:1rem 2.5rem;color:var(--muted);font-size
   <div class="ex" id="ex"></div>
 </section>
 
-<section class="wide" id="abstract">
-  <h2>Abstract</h2>
-  <div class="text">
-    <p id="abs">Long-video understanding requires selecting informative visual observations under a limited input budget. Compressed views provide broad temporal coverage at reduced spatial fidelity, leaving part of the budget for full-resolution frames. In this combined input, the value of an additional frame depends on the question and on the evidence already visible in the compressed view. We introduce CoFi (Compress First, Focus Later), a training-free framework that conditions the acquisition of question-relevant full-resolution frames on a compressed temporal context. CoFi first constructs a query-independent compressed context and conditions a state–trajectory relational prior on it to estimate the residual covariance over candidate frames. It then sequentially acquires full-resolution frames using a query-weighted acquisition score and updates the residual covariance after each selection. Under a matched 32-visual-unit budget on LLaVA-Video-7B, CoFi achieves the highest accuracy among the evaluated methods on MLVU and LongVideoBench and remains competitive on Video-MME.</p>
-    <button class="linkish" type="button" id="abs-btn" aria-expanded="false" aria-controls="abs" hidden>Read the full abstract</button>
+<section class="wide" id="abstract" data-lang="en">
+  <div class="ex-top">
+    <h2>Abstract</h2>
+    <div class="lang" id="abs-lang" role="group" aria-label="Abstract language" hidden><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="ko" lang="ko" aria-pressed="false">한국어</button></div>
   </div>
+  <p class="lead en">Ask about a long video without losing the big picture or the detail.</p>
+  <p class="lead ko" lang="ko">긴 영상에서도 전체 흐름과 중요한 장면을 놓치지 않고 답합니다.</p>
+  <p class="text en">AI models that answer questions about videos can look at only a limited number of frames at a time. With a long video, evenly spaced frames can miss the detail that matters, and frames picked only for the question can lose the flow of events. CoFi keeps both: a compressed view of the whole video, plus full-resolution frames chosen for the question.</p>
+  <p class="text ko" lang="ko">영상에 대한 질문에 답하는 AI 모델은 한 번에 볼 수 있는 프레임 수에 한계가 있습니다. 긴 영상에서 일정한 간격으로 프레임을 뽑으면 정작 중요한 장면을 놓칠 수 있고, 질문과 관련된 프레임만 고르면 전체 흐름을 파악하기 어렵습니다. CoFi는 영상 전체를 작게 압축해 담고, 질문에 필요한 장면은 원본 해상도로 더해 이 두 가지를 모두 살립니다.</p>
+
+  <h3><span class="en">Different questions, different frames</span><span class="ko" lang="ko">질문에 따라 고르는 프레임이 달라집니다</span></h3>
+  <div class="stage-box" id="stage">
+    <div class="asks" id="asks">
+      <button type="button" class="ask"><span class="kind"><span class="en">One moment</span><span class="ko" lang="ko">특정 순간</span></span><b class="en">“What happens near the end?”</b><b class="ko" lang="ko">“마지막에 무슨 일이 일어나나요?”</b></button>
+      <button type="button" class="ask"><span class="kind"><span class="en">Several moments</span><span class="ko" lang="ko">여러 장면</span></span><b class="en">“In what order did these events happen?”</b><b class="ko" lang="ko">“사건은 어떤 순서로 일어났나요?”</b></button>
+      <button type="button" class="ask"><span class="kind"><span class="en">Whole video</span><span class="ko" lang="ko">영상 전체</span></span><b class="en">“What is this video mainly about?”</b><b class="ko" lang="ko">“전체적으로 어떤 내용인가요?”</b></button>
+    </div>
+    <div class="st-head">
+      <span><span class="en">Relevance to the question</span><span class="ko" lang="ko">질문과의 관련도</span></span>
+      <span class="keys"><span class="k-rel"><span class="en">relevant</span><span class="ko" lang="ko">관련 있는 구간</span></span><span class="k-rem"><span class="en">not yet covered</span><span class="ko" lang="ko">아직 담지 못한 부분</span></span></span>
+      <button type="button" class="st-play" id="st-play" hidden></button>
+    </div>
+    <div class="bars" id="bars" aria-hidden="true"></div>
+    <div class="tl" id="tl" aria-hidden="true"></div>
+    <div class="tm"><span class="en">Start of the video</span><span class="ko" lang="ko">영상 시작</span><span class="en">End</span><span class="ko" lang="ko">영상 끝</span></div>
+    <div class="fill">
+      <div class="g-c"><p class="c"><span class="en">4 panels: the whole video, the same for every question</span><span class="ko" lang="ko">압축 패널 4장: 영상 전체를 담아 모든 질문에 공통으로 사용</span></p><div class="slots" id="s-panels" aria-hidden="true"></div></div>
+      <div class="g-f"><p class="f"><span class="en">28 frames: the remaining budget, filled for this question</span><span class="ko" lang="ko">선택 프레임 28장: 남은 예산을 질문에 맞춰 사용</span><span class="count"><span id="count">32</span> / 32</span></p><div class="slots" id="s-focus" aria-hidden="true"></div></div>
+    </div>
+  </div>
+  <p class="note en">Colors show where in the video each frame comes from. The choices are computed with CoFi's selection rule on synthetic data, not a real video.</p>
+  <p class="note ko" lang="ko">색은 프레임이 영상의 어느 지점에서 왔는지를 나타냅니다. 실제 영상이 아닌 가상 데이터에 CoFi의 선택 방식을 적용한 결과입니다.</p>
+
+  <h3><span class="en">Where it can be used</span><span class="ko" lang="ko">활용 분야</span></h3>
+  <ul class="uses">
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.500"/><path d="M12 16v4M8 20h8M10.500 7.500v5l4-2.500z"/></svg>
+      <b><span class="en">Lectures and demonstrations</span><span class="ko" lang="ko">강의·실습 영상</span></b>
+      <p><span class="en">Go back to a step in a long recording.</span><span class="ko" lang="ko">긴 영상에서 놓친 부분을 바로 찾아봅니다.</span></p>
+      <q><span class="en">What came before this step?</span><span class="ko" lang="ko">이 단계 전에는 무엇을 했나요?</span></q>
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 8.500L16 4l2.500 6.500L6 15zM17.300 7.300l3.200 1-1 3.200-1-.5M9.500 13.800l1.500 4.200H4M4 15.500v5"/></svg>
+      <b><span class="en">Security and traffic footage</span><span class="ko" lang="ko">보안·교통 영상</span></b>
+      <p><span class="en">See what led up to an event and what followed.</span><span class="ko" lang="ko">사건이 일어나기 전과 후의 상황을 확인합니다.</span></p>
+      <q><span class="en">What blocked the road?</span><span class="ko" lang="ko">길이 왜 막혔나요?</span></q>
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.500"/><path d="M8 5v14M16 5v14M3 9.700h5M3 14.300h5M16 9.700h5M16 14.300h5M8 12h8"/></svg>
+      <b><span class="en">Sports and media production</span><span class="ko" lang="ko">스포츠·미디어 제작</span></b>
+      <p><span class="en">Check the order of events in full-length footage.</span><span class="ko" lang="ko">전체 촬영본에서 장면의 순서를 확인합니다.</span></p>
+      <q><span class="en">Which scene came first?</span><span class="ko" lang="ko">어느 장면이 먼저 나왔나요?</span></q>
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.500" cy="14" r="3.500"/><circle cx="17.500" cy="14" r="3.500"/><path d="M10 13.500c1-1.200 3-1.200 4 0M3 13.500L5 7h2M21 13.500L19 7h-2"/></svg>
+      <b><span class="en">Wearable and robot cameras</span><span class="ko" lang="ko">웨어러블·로봇 카메라</span></b>
+      <p><span class="en">Find where something was last seen.</span><span class="ko" lang="ko">물건이 마지막으로 보인 곳을 찾습니다.</span></p>
+      <q><span class="en">Where did I leave my keys?</span><span class="ko" lang="ko">제가 열쇠를 어디에 뒀나요?</span></q>
+    </li>
+  </ul>
+
+  <h3><span class="en">Why it is practical</span><span class="ko" lang="ko">CoFi의 장점</span></h3>
+  <ul class="why">
+    <li><strong><span class="en">No training</span><span class="ko" lang="ko">추가 학습 불필요</span></strong><b><span class="en">Ready for existing models</span><span class="ko" lang="ko">기존 모델에 바로 적용</span></b><p><span class="en">Works with video-language models as they are, with no change to their weights.</span><span class="ko" lang="ko">비디오-언어 모델을 그대로 사용하며, 가중치도 바꾸지 않습니다.</span></p></li>
+    <li><strong>32–35 ms</strong><b><span class="en">To choose frames for a new question</span><span class="ko" lang="ko">질문마다 프레임을 고르는 시간</span></b><p><span class="en">Median on a CPU. The video itself is processed only once.</span><span class="ko" lang="ko">CPU에서 측정한 중앙값입니다. 영상은 처음 한 번만 처리하면 됩니다.</span></p></li>
+    <li><strong><span class="en">+2.3 to +6.7 pts</span><span class="ko" lang="ko">+2.3~6.7%p</span></strong><b><span class="en">Accuracy over uniform sampling</span><span class="ko" lang="ko">균등 샘플링 대비 정확도 향상</span></b><p><span class="en">Three long-video benchmarks with LLaVA-Video-7B and the same visual budget.</span><span class="ko" lang="ko">LLaVA-Video-7B로 긴 영상 벤치마크 세 가지에서 같은 예산으로 비교했습니다.</span></p></li>
+  </ul>
+  <p class="note en">The uses above are potential applications. We evaluated CoFi on public video question-answering benchmarks, using video frames without audio or subtitles.</p>
+  <p class="note ko" lang="ko">활용 분야는 앞으로 적용해 볼 수 있는 예시입니다. CoFi의 성능은 공개 영상 질의응답 벤치마크에서 음성과 자막 없이 영상 프레임만 사용해 평가했습니다.</p>
 </section>
 
 <section class="wide" id="method">
@@ -321,9 +464,139 @@ window.COFI_EXAMPLES = [
   if(data.length){show();$('prev').onclick=function(){move(-1)};$('next').onclick=function(){move(1)};if(data.length<2)document.querySelector('.ex-nav').hidden=true}
   else $('examples').hidden=true;
 
-  // Abstract
-  var abs=$('abs'),b=$('abs-btn');abs.classList.add('clamp');b.hidden=false;
-  b.onclick=function(){var open=!abs.classList.toggle('clamp');b.setAttribute('aria-expanded',open);b.textContent=open?'Show less':'Read the full abstract'};
+  // Abstract: English / Korean
+  var abstract=$('abstract'),langs=$('abs-lang');langs.hidden=false;
+  langs.onclick=function(e){
+    var b=e.target.closest('button');if(!b)return;
+    abstract.dataset.lang=b.dataset.lang;
+    langs.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+  };
+
+  // Abstract: CoFi's selection rule (src/cofi/selector.py) on synthetic frame features
+  var N=96,PANELS=4,FOCUS=28,seed=11;
+  function rnd(){seed=(seed+0x6D2B79F5)|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
+  function gauss(){return Math.sqrt(-2*Math.log(1-rnd()))*Math.cos(2*Math.PI*rnd())}
+  function vec(n,f){var v=[];for(var i=0;i<n;i++)v.push(f(i));return v}
+  function median(v){var s=v.slice().sort(function(a,b){return a-b}),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2}
+  function dist(a,b){var d=0;for(var i=0;i<a.length;i++)d+=(a[i]-b[i])*(a[i]-b[i]);return d}
+  function observe(C,p,noise){ // condition the covariance on one observed frame
+    var c=C.map(function(r){return r[p]}),s=c[p]+noise;
+    for(var i=0;i<N;i++)for(var j=0;j<N;j++)C[i][j]-=c[i]*c[j]/s;
+  }
+  var context=vec(PANELS*4,function(i){return Math.round(i*(N-1)/(PANELS*4-1))});
+  var residual=(function(){
+    var D=16,cuts=[0,9,20,31,45,55,68,80,N],x=[],s,i;
+    for(s=0;s<8;s++){var mid=vec(D,gauss),drift=vec(D,gauss);for(i=cuts[s];i<cuts[s+1];i++)x.push(vec(D,function(d){return mid[d]+drift[d]*.12*(i-cuts[s])+gauss()*.7}))}
+    var mean=vec(D,function(d){return x.reduce(function(a,r){return a+r[d]},0)/N});
+    var state=x.map(function(r){var c=r.map(function(v,d){return v-mean[d]}),n=Math.sqrt(dist(c,vec(D,function(){return 0})));return c.map(function(v){return v/n})});
+    var path=state.map(function(_,i){return [-1,0,1].reduce(function(a,o){return a.concat(state[Math.min(N-1,Math.max(0,i+o))].map(function(v){return v/Math.sqrt(3)}))},[])});
+    function scaled(f){var m=f.map(function(a){return f.map(function(b){return dist(a,b)})}),up=[];m.forEach(function(r,i){for(var j=i+1;j<N;j++)up.push(r[j])});var k=median(up);return m.map(function(r){return r.map(function(v){return v/k})})}
+    var a=scaled(state),b=scaled(path),C=a.map(function(r,i){return r.map(function(v,j){return Math.exp(-.5*v-.5*b[i][j])})});
+    context.forEach(function(p){var f=.8+.12*rnd();observe(C,p,(1-f)/f+1e-6)});
+    return C;
+  })();
+  function select(score){
+    var m=median(score),mad=1.4826*median(score.map(function(v){return Math.abs(v-m)})),mass=score.map(function(v){return Math.log(1+Math.exp((v-m)/mad))}),sum=mass.reduce(function(a,b){return a+b});
+    mass=mass.map(function(v){return v/sum});
+    var pool=vec(N,Number).sort(function(a,b){return mass[b]-mass[a]||a-b}),acc=0,n=0;while(acc<.8)acc+=mass[pool[n++]];
+    pool=pool.slice(0,Math.max(n,FOCUS));
+    var C=residual.map(function(r){return r.slice()}),picks=[],left=[];
+    function rest(){left.push(mass.map(function(v,i){return v*Math.max(C[i][i],0)}))}
+    rest();
+    for(var k=0;k<FOCUS;k++){
+      var best=-1,at=0;
+      pool.forEach(function(j){
+        if(picks.indexOf(j)>-1)return;
+        for(var g=0,t=0;t<N;t++)g+=mass[t]*C[t][j]*C[t][j];
+        g*=mass[j]/(Math.max(C[j][j],0)+1e-6);if(g>best){best=g;at=j}
+      });
+      picks.push(at);observe(C,at,1e-6);rest();
+    }
+    return {mass:mass,picks:picks,left:left,top:Math.max.apply(null,mass)};
+  }
+  function bump(i,at,w){return Math.exp(-Math.pow((i-at)/w,2))}
+  var answers=[
+    function(i){return bump(i,85,6.5)},
+    function(i){return Math.max(bump(i,13,4),.8*bump(i,37,3.5),.95*bump(i,60,4),.75*bump(i,82,3.5))},
+    function(i){return .5+.16*Math.sin(i/7)+.1*Math.sin(i/2.6)}
+  ].map(function(f){return select(vec(N,function(i){return f(i)+.22*rnd()}))});
+
+  // Abstract: draw and animate it
+  function tint(i){return 'hsl('+(212-182*i/(N-1))+' 48% 62%)'}
+  var asks=[].slice.call($('asks').children),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var now=0,auto=!still,paused=false,seen=false,done=false,intro=true,runs=[],play=$('st-play'),stage=$('stage');
+  var bars=[],tiles=[],cells=[],panes=[],holes=[],head=el('span','head'),i,j;
+  for(i=0;i<N;i++){
+    var bar=el('span'),tile=el('span');bar.append(el('i'),el('i'));bars.push(bar);$('bars').append(bar);
+    tile.style.background=tint(i);tiles.push(tile);$('tl').append(tile);
+  }
+  $('tl').append(head);
+  for(i=0;i<PANELS;i++){
+    var hole=el('div','slot'),pane=el('div','pane');hole.append(pane);panes.push(pane);$('s-panels').append(hole);
+    for(j=0;j<4;j++){var cell=el('span'),src=context[i*4+j];cell.style.background=tint(src);pane.append(cell);cells.push([cell,src])}
+  }
+  for(i=0;i<FOCUS;i++){holes.push(el('div','slot'));$('s-focus').append(holes[i])}
+  var marks=context.map(function(p){var u=el('u','c');tiles[p].append(u);return u});
+  asks.forEach(function(a){a.append(el('i'))});
+  play.hidden=still;
+
+  function label(){
+    var t=auto&&!paused?['Pause','일시정지']:paused?['Play','재생']:['Play all','전체 재생'],k=el('span','ko',t[1]);k.lang='ko';
+    play.replaceChildren(el('span','en',t[0]),k);
+  }
+  function anim(node,frames,delay,time,ease){var a=node.animate(frames,{delay:delay,duration:time,fill:'backwards',easing:ease||'cubic-bezier(.2,.7,.2,1)'});runs.push(a);return a}
+  function fly(node,tile,delay,time){
+    var a=tile.getBoundingClientRect(),b=node.getBoundingClientRect();
+    return anim(node,[{opacity:0,transform:'translate('+(a.left+a.width/2-b.left-b.width/2)+'px,'+(a.top+a.height/2-b.top-b.height/2)+'px) scale('+a.width/b.width+','+a.height/b.height+')'},{opacity:1,transform:'none'}],delay,time);
+  }
+  function ask(n){
+    var s=answers[n],T=0,STEP=130;now=n;done=false;
+    runs.forEach(function(r){r.onfinish=null;r.cancel()});runs=[];
+    asks.forEach(function(a,k){a.setAttribute('aria-pressed',k===n)});
+    stage.querySelectorAll('.shot,.tl u.f').forEach(function(x){x.remove()});
+    var order=s.picks.slice().sort(function(a,b){return a-b});
+    var shots=s.picks.map(function(p){var x=el('span','shot');x.style.background=tint(p);holes[order.indexOf(p)].append(x);return x});
+    var picks=s.picks.map(function(p){var u=el('u','f');tiles[p].append(u);return u});
+    bars.forEach(function(b,k){b.firstChild.style.transform='scaleY('+s.mass[k]/s.top+')';b.lastChild.style.transform='scaleY('+s.left[FOCUS][k]/s.top+')'});
+    $('count').textContent=PANELS+FOCUS;
+    if(still){done=true;return}
+
+    var hide={opacity:0},showIt={opacity:1};
+    $('count').textContent=intro?0:PANELS;
+    if(intro){ // The panels are made once, before any question
+      T=2500;
+      anim(head,[{opacity:1,transform:'translateX(0)'},{opacity:1,transform:'translateX(100%)'}],300,1700,'linear');
+      panes.forEach(function(p,k){anim(p,[{boxShadow:'0 0 0 2px transparent'},{boxShadow:'0 0 0 2px #ae1010'}],300+k*425,400).onfinish=function(){$('count').textContent=k+1}});
+      cells.forEach(function(c,k){var d=300+1700*(c[1]+.5)/N;anim(marks[k],[hide,showIt],d,200);fly(c[0],tiles[c[1]],d,600)});
+    }
+    // The question lights up part of the video; each frame taken lowers what is still uncovered
+    var grow=600,run=FOCUS*STEP,from=T+300,picksAt=from+grow+300,total=grow+300+run+250;
+    bars.forEach(function(b,k){
+      var y=function(v){return 'scaleY('+v/s.top+')'};
+      anim(b.firstChild,[{transform:'scaleY(0)'},{transform:y(s.mass[k])}],from,grow);
+      var f=[{transform:'scaleY(0)',offset:0},{transform:y(s.left[0][k]),offset:grow/total},{transform:y(s.left[0][k]),offset:(grow+300)/total}];
+      for(var q=1;q<=FOCUS;q++)f.push({transform:y(s.left[q][k]),offset:(grow+300+q*STEP)/total});
+      f.push({transform:y(s.left[FOCUS][k]),offset:1});
+      anim(b.lastChild,f,from,total,'linear');
+    });
+    shots.forEach(function(x,k){
+      var d=picksAt+k*STEP;anim(picks[k],[hide,showIt],d,150);
+      fly(x,tiles[s.picks[k]],d,520).onfinish=function(){$('count').textContent=PANELS+k+1;if(k===FOCUS-1)intro=false};
+    });
+    anim(asks[n].lastChild,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],0,picksAt+run+3800,'linear').onfinish=function(){done=true;intro=false;if(auto)ask((now+1)%3)};
+    if(paused||!seen)hold(true);
+  }
+  function hold(on){runs.forEach(function(r){if(on){if(r.playState==='running')r.pause()}else if(r.playState==='paused')r.play()})}
+
+  asks.forEach(function(a,n){a.onclick=function(){auto=false;paused=false;label();ask(n)}});
+  play.onclick=function(){
+    if(auto&&!paused){paused=true;hold(true)}
+    else{auto=true;paused=false;if(done)ask((now+1)%3);else hold(false)}
+    label();
+  };
+  label();ask(0);
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(!paused)hold(!seen)},{threshold:.35}).observe(stage);
+  else{seen=true;hold(false)}
 })();
 </script>
 </body>
